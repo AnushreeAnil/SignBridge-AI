@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section" id="ai-practice">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Real-time AI practice</span>
+      <h2>Practice Sign Language with AI</h2>
+      <p>Show your ASL hand sign in front of the webcam for live prediction.</p>
+    </div>
+
+    <div class="ai-practice-panel">
+      <div class="video-container">
+        <img 
+          id="videoFeed"
+          src=""
+          alt="AI Camera Feed"
+          style="width: 100%; border-radius: 20px;"
+        />
+
+        <div class="video-controls">
+          <button id="startCameraBtn" class="btn btn-primary">Start Camera</button>
+          <button id="stopCameraBtn" class="btn btn-secondary">Stop Camera</button>
+        </div>
+
+        <div class="video-status" id="videoStatus">Ready to start</div>
+      </div>
+
+      <div class="prediction-panel">
+        <div class="prediction-display">
+          <h3>Live AI Detection</h3>
+          <p>Prediction appears directly on camera feed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const videoFeed = document.getElementById("videoFeed");
+    const startBtn = document.getElementById("startCameraBtn");
+    const stopBtn = document.getElementById("stopCameraBtn");
+    const status = document.getElementById("videoStatus");
+
+    startBtn.addEventListener("click", function () {
+        videoFeed.src = "/video_feed";
+        status.textContent = "Camera running...";
+    });
+
+    stopBtn.addEventListener("click", function () {
+        videoFeed.src = "";
+        status.textContent = "Camera stopped";
+    });
+});
+</script>
+{% endblock %}
