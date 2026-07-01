@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}SignBridge AI | Live Detection{% endblock %}
+{% block content %}
+<section class="detect-shell">
+  <div class="detect-panel">
+    <div class="panel-header">
+      <div>
+        <p class="eyebrow">Live recognition workspace</p>
+        <h1>Real-time sign detection</h1>
+      </div>
+      <div class="status-pill" id="camera-status">Camera ready</div>
+    </div>
+
+    <div class="video-frame">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div class="loading-overlay" id="loading-overlay">Preparing camera…</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.min.js"></script>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <span class="metric-label">Current Letter</span>
+        <strong id="current-letter">--</strong>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Confidence</span>
+        <strong id="confidence">0%</strong>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Detected Word</span>
+        <strong id="word-builder">--</strong>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Sentence</span>
+        <strong id="sentence-builder">--</strong>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="toggle-camera" class="btn btn-primary">Start Camera</button>
+      <button id="clear-transcript" class="btn btn-secondary">Clear</button>
+      <button id="save-word" class="btn btn-secondary">Save Word</button>
+      <button id="speak-sentence" class="btn btn-secondary">Speak</button>
+      <button id="download-transcript" class="btn btn-secondary">Download Text</button>
+    </div>
+
+    <div class="history-card">
+      <h3>Prediction history</h3>
+      <ul id="prediction-history"></ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  const sessionId = {{ session_id|tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/detect.js', v='recognition-debug-2') }}"></script>
+{% endblock %}

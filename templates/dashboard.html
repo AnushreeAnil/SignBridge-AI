@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}SignBridge AI | Dashboard{% endblock %}
+{% block content %}
+<section class="dashboard-shell">
+  <div class="panel-header">
+    <div>
+      <p class="eyebrow">Analytics</p>
+      <h1>Recognition dashboard</h1>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="metric-card">
+      <span class="metric-label">Total Predictions</span>
+      <strong>{{ stats.total_predictions }}</strong>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">Words Recognized</span>
+      <strong>{{ stats.words_recognized }}</strong>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">Sessions</span>
+      <strong>{{ stats.sessions }}</strong>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">Average Confidence</span>
+      <strong>{{ stats.average_confidence }}%</strong>
+    </div>
+  </div>
+
+  <div class="history-card">
+    <h3>Recent activity</h3>
+    <ul>
+      {% for session in recent_sessions %}
+      <li>{{ session.session_id }} · {{ session.prediction_count }} predictions · {{ session.created_at }}</li>
+      {% else %}
+      <li>No sessions yet. Start a live recognition session to populate this view.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}SignBridge AI | AI-powered Sign Recognition{% endblock %}
+{% block content %}
+<section class="hero-card">
+  <div class="hero-copy">
+    <p class="eyebrow">AI SaaS for inclusive communication</p>
+    <h1>Breaking Communication Barriers Through Artificial Intelligence</h1>
+    <p class="hero-text">Experience a production-style sign language recognition platform that turns webcam input into real-time, interpretable insights for education, accessibility, and human connection.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ url_for('main.detect') }}">Launch Live Demo</a>
+      <a class="btn btn-secondary" href="{{ url_for('main.about') }}">Explore the AI</a>
+    </div>
+    <div class="stats-row">
+      <div class="stat-pill"><strong>Live</strong><span>Webcam inference</span></div>
+      <div class="stat-pill"><strong>95%+</strong><span>Confidence tracking</span></div>
+      <div class="stat-pill"><strong>SQLite</strong><span>Session history</span></div>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <div class="panel-glow"></div>
+    <h3>Why it stands out</h3>
+    <ul>
+      <li>Professional Flask architecture</li>
+      <li>Modern responsive experience</li>
+      <li>Real-time webcam and prediction flow</li>
+      <li>Session-based transcript history</li>
+    </ul>
+  </div>
+</section>
+
+<section class="info-grid">
+  <article class="info-card">
+    <h3>How it works</h3>
+    <p>The system captures hand landmarks through MediaPipe, passes them into an existing trained machine learning model, and produces live predictions with confidence scores.</p>
+  </article>
+  <article class="info-card">
+    <h3>Core features</h3>
+    <p>Live detection, confidence scoring, word building, sentence generation, speech playback, and dashboard analytics are all integrated into one polished product experience.</p>
+  </article>
+  <article class="info-card">
+    <h3>Technology stack</h3>
+    <p>Flask, Python, OpenCV, MediaPipe, SQLite, and a preserved ML model power the experience behind a clean, modern UI.</p>
+  </article>
+</section>
+{% endblock %}

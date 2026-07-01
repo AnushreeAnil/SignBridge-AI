@@ -26,7 +26,7 @@ def run_camera():
         frame, landmarks = tracker.process_frame(frame)
 
         if landmarks:
-            prediction = predictor.predict(landmarks)
+            prediction, _ = predictor.predict(landmarks)
 
             if prediction:
                 prediction_history.append(prediction)

@@ -1,126 +1,73 @@
 # SignBridge AI
 
-Real-Time Sign Language Recognition System
+SignBridge AI is a polished Flask web application that brings a real-time sign language recognition experience into the browser while preserving the existing MediaPipe hand landmark pipeline and trained machine learning model.
 
-SignBridge AI is a standalone machine learning desktop application that recognizes American Sign Language alphabet gestures from a live webcam feed. It uses MediaPipe to detect hand landmarks, a trained scikit-learn model to classify signs, and OpenCV to display predictions in real time.
+## Overview
+
+The project combines:
+
+- A modern landing page and dark AI-themed UI
+- A Learn Sign Language module for alphabet card practice
+- A Live Recognition module that uses webcam input and the existing trained classifier
+- Session-based recognition history and transcript export
 
 ## Features
 
-- Real-time webcam-based ASL alphabet recognition
-- Hand landmark extraction with MediaPipe
-- ML-based sign prediction using a trained scikit-learn model
-- Live prediction overlay on the OpenCV camera window
-- Lightweight desktop workflow with no web server required
-- Simple training script for rebuilding the model from processed landmark data
+- Modern responsive landing page
+- Learn Sign Language alphabet cards with descriptions and practice guidance
+- Live webcam recognition in the browser
+- Current predicted letter and confidence score
+- Word builder and sentence builder
+- Clear, save word, speak, and download transcript actions
+- Prediction history and dashboard stats
+- SQLite-backed session logging
 
-## Tech Stack
+## Architecture
 
-- Python
-- OpenCV
-- MediaPipe
-- scikit-learn
-- pandas
-- NumPy
-- joblib
-
-## Folder Structure
-
-```text
-SignBridgeAI/
-├── data/
-│   └── processed/
-│       └── landmarks_dataset.csv
-├── models/
-│   └── sign_model.pkl
-├── src/
-│   ├── __init__.py
-│   ├── camera.py
-│   ├── hand_tracker.py
-│   └── predictor.py
-├── main.py
-├── train.py
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
+- Flask app entrypoint in app.py
+- Blueprints in routes/
+- ML wrapper in model/ml_service.py
+- Database helpers in database.py
+- Learning content in data/sign_library.json
+- Templates in templates/ and styles in static/
 
 ## Installation
 
-1. Clone the repository:
-
 ```bash
-git clone <repo_url>
-cd SignBridgeAI
-```
-
-2. Create and activate a virtual environment:
-
-```bash
-python -m venv venv
-```
-
-On Windows:
-
-```bash
-venv\Scripts\activate
-```
-
-On macOS/Linux:
-
-```bash
-source venv/bin/activate
-```
-
-3. Install dependencies:
-
-```bash
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## How To Run
-
-Start the real-time recognition app:
+## Run the app
 
 ```bash
 python main.py
 ```
 
-The webcam window will open and display the predicted ASL sign on the video feed.
+Then open http://127.0.0.1:5000/
 
-Press `Q` to quit.
+## Technologies
 
-## Training
-
-The repository includes the processed landmark dataset and a training script. To retrain the model:
-
-```bash
-python train.py
-```
-
-The trained model is saved to:
-
-```text
-models/sign_model.pkl
-```
+- Flask
+- Python
+- OpenCV
+- MediaPipe
+- scikit-learn
+- SQLite
+- HTML/CSS/JavaScript
 
 ## Screenshots
 
-Add screenshots or demo GIFs here after recording the application in use.
-
-```text
-screenshots/
-├── live_prediction.png
-└── demo.gif
-```
+Add screenshots of the landing page, learn page, and live detection panel here.
 
 ## Future Improvements
 
-- Add support for dynamic ASL gestures and full-word recognition
-- Improve prediction smoothing and confidence display
-- Add model evaluation reports and confusion matrix visualization
-- Package the application as an executable desktop app
-- Expand training data for better lighting, hand position, and background robustness
+- Add more ASL vocabulary beyond the alphabet
+- Improve confidence smoothing and recognition stability
+- Add gesture heatmaps and richer analytics
+- Deploy the app to a cloud platform
 
-## Resume-Worthy Description
+## License
 
-Built a real-time Sign Language Recognition System using Python, OpenCV, MediaPipe, and scikit-learn. The application detects hand landmarks from a live webcam feed, classifies ASL alphabet gestures using a trained ML model, and overlays predictions in real time, demonstrating applied computer vision, machine learning model integration, and interactive desktop application development.
+This project is provided for educational and portfolio purposes.

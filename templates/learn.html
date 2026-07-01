@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}SignBridge AI | Learn Sign Language{% endblock %}
+{% block content %}
+<section class="learn-shell">
+  <div class="panel-header">
+    <div>
+      <p class="eyebrow">Interactive Practice</p>
+      <h1>Learn Sign Language</h1>
+      <p class="hero-text">Browse ASL alphabet cards, see practice guidance, and strengthen your recognition skills before switching to live recognition.</p>
+    </div>
+  </div>
+
+  <div class="alphabet-grid">
+    {% for letter in letters %}
+    <button class="alphabet-card" type="button" data-letter="{{ letter.letter }}">
+      <span class="alphabet-letter">{{ letter.letter }}</span>
+      <span class="alphabet-hint">Tap to practice</span>
+    </button>
+    {% endfor %}
+  </div>
+
+  <div class="practice-card" id="practice-card">
+    <div class="practice-copy">
+      <p class="eyebrow">Selected sign</p>
+      <h2 id="practice-letter">A</h2>
+      <p id="practice-description">Select a letter card to view the sign description and practice guidance.</p>
+      <p id="practice-guidance" class="muted"></p>
+    </div>
+    <div class="practice-preview">
+      <img id="practice-image" src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=800&q=80" alt="ASL sign preview" />
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const cards = Array.from(document.querySelectorAll('.alphabet-card'));
+    const practiceLetter = document.getElementById('practice-letter');
+    const practiceDescription = document.getElementById('practice-description');
+    const practiceGuidance = document.getElementById('practice-guidance');
+    const practiceImage = document.getElementById('practice-image');
+
+    cards.forEach((card) => {
+      card.addEventListener('click', async () => {
+        const letter = card.dataset.letter;
+        const response = await fetch(`/api/learn/${letter}`);
+        const entry = await response.json();
+        practiceLetter.textContent = letter;
+        practiceDescription.textContent = entry.description || 'No description available yet.';
+        practiceGuidance.textContent = entry.practice || '';
+        practiceImage.src = entry.image || 'https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=800&q=80';
+      });
+    });
+  });
+</script>
+{% endblock %}

@@ -1,5 +1,5 @@
-from src.camera import run_camera
+from app import app
 
 
 if __name__ == "__main__":
-    run_camera()
+    app.run(debug=True, host="0.0.0.0", port=5000)

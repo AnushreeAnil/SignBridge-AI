@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}SignBridge AI | About{% endblock %}
+{% block content %}
+<section class="about-shell">
+  <div class="about-card">
+    <p class="eyebrow">Product story</p>
+    <h1>About SignBridge AI</h1>
+    <p>SignBridge AI was reimagined as an AI-first web product to make sign language recognition accessible, understandable, and polished for modern users. The core machine learning model remains intact while the experience is upgraded into a clean SaaS-style application.</p>
+  </div>
+  <div class="info-grid">
+    <article class="info-card">
+      <h3>Problem Statement</h3>
+      <p>Communication barriers between hearing and deaf communities remain significant, especially when real-time interpretation is unavailable.</p>
+    </article>
+    <article class="info-card">
+      <h3>Solution</h3>
+      <p>SignBridge AI uses computer vision and machine learning to interpret hand gestures and translate them into readable text and speech.</p>
+    </article>
+    <article class="info-card">
+      <h3>How the AI works</h3>
+      <p>MediaPipe extracts 3D hand landmarks and the trained classifier predicts the corresponding sign with a confidence score.</p>
+    </article>
+    <article class="info-card">
+      <h3>Future Scope</h3>
+      <p>Future enhancements include improved gesture vocabulary, richer analytics, and more robust personalization for accessibility tools.</p>
+    </article>
+  </div>
+</section>
+{% endblock %}
